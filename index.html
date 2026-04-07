@@ -78,6 +78,11 @@
             display: flex;
             flex-direction: column;
         }
+        #hero > .container {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
 
         /* dot grid */
         #hero::before {
@@ -135,16 +140,16 @@
         /* HERO BODY */
         .hero-body {
             flex: 1;
-            display: grid;
-            grid-template-columns: 55% 45%;
+            display: flex;
             align-items: center;
-            gap: 2.5rem;
+            justify-content: center;
             padding: 3.5rem 0;
+            margin-bottom: 6rem;
             position: relative;
             z-index: 10;
         }
 
-        .hero-content { display: flex; flex-direction: column; gap: 1.4rem; text-align: left; }
+        .hero-content { display: flex; flex-direction: column; gap: 1.4rem; text-align: center; align-items: center; max-width: 1060px; }
 
         /* badge */
         .badge {
@@ -195,13 +200,14 @@
             font-size: 1rem;
             color: var(--gray);
             line-height: 1.72;
-            max-width: 520px;
+            text-align: center;
         }
 
         /* meta */
         .hero-meta {
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 0.875rem;
             flex-wrap: wrap;
         }
@@ -307,10 +313,21 @@
         }
 
         /* buttons */
+        @keyframes gradientShift {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes glowPulse {
+            0%,100% { box-shadow: 0 0 10px 1px rgba(0,212,255,0.3), 0 0 22px 3px rgba(224,248,255,0.1); }
+            50%      { box-shadow: 0 0 18px 4px rgba(224,248,255,0.35), 0 0 36px 8px rgba(0,212,255,0.14); }
+        }
         .btn-green {
             display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
-            width: 100%; height: 62px;
-            background: linear-gradient(90deg, var(--cyan), var(--cyan-light));
+            width: 100%; max-width: 420px; height: 62px;
+            background: linear-gradient(90deg, var(--cyan), var(--cyan-light), var(--cyan), var(--cyan-light));
+            background-size: 300% 300%;
+            animation: gradientShift 3s ease infinite, glowPulse 2.4s ease-in-out infinite;
             color: var(--navy-deep);
             border: none;
             border-radius: 10px;
@@ -321,12 +338,11 @@
             letter-spacing: 0.1em;
             text-transform: uppercase;
             cursor: pointer;
-            transition: transform 0.22s, box-shadow 0.22s;
-            box-shadow: 0 0 22px rgba(0,212,255,0.28);
+            transition: transform 0.22s;
         }
         .btn-green:hover {
             transform: scale(1.03);
-            box-shadow: 0 0 36px rgba(0,212,255,0.48);
+            box-shadow: 0 0 28px 6px rgba(0,212,255,0.45), 0 0 52px 12px rgba(224,248,255,0.18);
         }
 
         .form-lock {
@@ -354,24 +370,6 @@
             margin-bottom: 1rem;
         }
 
-        /* ─── HERO VISUAL ─── */
-        .hero-visual {
-            position: relative;
-            display: flex; align-items: center; justify-content: center;
-            min-height: 460px;
-        }
-        .hero-visual svg { width: 100%; height: auto; max-width: 460px; }
-
-        @keyframes floatChip {
-            0%,100% { transform: translateY(0); }
-            50%      { transform: translateY(-10px); }
-        }
-        @keyframes scanLine {
-            0%   { transform: translateY(80px);  opacity: 0; }
-            10%  { opacity: 0.5; }
-            90%  { opacity: 0.4; }
-            100% { transform: translateY(430px); opacity: 0; }
-        }
 
         /* ════════════════════════════════
            DOR
@@ -825,13 +823,7 @@
         ════════════════════════════════ */
         @media (max-width: 920px) {
             .hero-body {
-                grid-template-columns: 1fr;
                 padding: 1.5rem 0 4rem;
-                gap: 2.5rem;
-            }
-            .hero-visual {
-                min-height: 300px;
-                order: -1;
             }
             .ponto-row { flex-direction: column; }
             .ponto-row .ponto-mid,
@@ -897,185 +889,6 @@
             </div>
 
             <!-- RIGHT: SVG building visual -->
-            <div class="hero-visual">
-                <svg viewBox="0 0 460 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <radialGradient id="bgG" cx="50%" cy="58%" r="48%">
-                            <stop offset="0%"   stop-color="#00D4FF" stop-opacity="0.13"/>
-                            <stop offset="100%" stop-color="#1D202B" stop-opacity="0"/>
-                        </radialGradient>
-                        <filter id="glow">
-                            <feGaussianBlur stdDeviation="3.5" result="b"/>
-                            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-                        </filter>
-                        <linearGradient id="buildG" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%"   stop-color="#1a1a50"/>
-                            <stop offset="100%" stop-color="#0c0c32"/>
-                        </linearGradient>
-                        <linearGradient id="scanG" x1="0" y1="0" x2="1" y2="0">
-                            <stop offset="0%"   stop-color="#00D4FF" stop-opacity="0"/>
-                            <stop offset="45%"  stop-color="#00D4FF" stop-opacity="0.55"/>
-                            <stop offset="100%" stop-color="#00D4FF" stop-opacity="0"/>
-                        </linearGradient>
-                    </defs>
-
-                    <!-- ambient -->
-                    <ellipse cx="230" cy="310" rx="210" ry="190" fill="url(#bgG)"/>
-
-                    <!-- ground -->
-                    <line x1="30" y1="448" x2="430" y2="448" stroke="rgba(0,212,255,0.12)" stroke-width="1"/>
-
-                    <!-- ── MAIN BUILDING ── -->
-                    <rect x="155" y="118" width="150" height="330" fill="url(#buildG)" stroke="rgba(0,212,255,0.28)" stroke-width="1"/>
-                    <!-- Antenna -->
-                    <rect x="226" y="86"  width="8"   height="36" fill="rgba(0,212,255,0.6)"/>
-                    <circle cx="230" cy="82" r="5" fill="#00D4FF" filter="url(#glow)">
-                        <animate attributeName="opacity" values="1;0.25;1" dur="2.1s" repeatCount="indefinite"/>
-                    </circle>
-
-                    <!-- window rows (6 cols × 9 rows) -->
-                    <g opacity="0.55">
-                        <rect x="169" y="135" width="14" height="9" rx="2" fill="rgba(0,212,255,0.45)"/>
-                        <rect x="192" y="135" width="14" height="9" rx="2" fill="rgba(135,206,235,0.5)"/>
-                        <rect x="215" y="135" width="14" height="9" rx="2" fill="rgba(0,212,255,0.25)"/>
-                        <rect x="238" y="135" width="14" height="9" rx="2" fill="rgba(0,212,255,0.4)"/>
-                        <rect x="261" y="135" width="14" height="9" rx="2" fill="rgba(0,212,255,0.3)"/>
-                        <rect x="284" y="135" width="14" height="9" rx="2" fill="rgba(135,206,235,0.35)"/>
-
-                        <rect x="169" y="154" width="14" height="9" rx="2" fill="rgba(0,212,255,0.2)"/>
-                        <rect x="192" y="154" width="14" height="9" rx="2" fill="rgba(0,212,255,0.4)"/>
-                        <rect x="215" y="154" width="14" height="9" rx="2" fill="rgba(135,206,235,0.45)"/>
-                        <rect x="238" y="154" width="14" height="9" rx="2" fill="rgba(0,212,255,0.3)"/>
-                        <rect x="261" y="154" width="14" height="9" rx="2" fill="rgba(0,212,255,0.15)"/>
-                        <rect x="284" y="154" width="14" height="9" rx="2" fill="rgba(0,212,255,0.38)"/>
-
-                        <rect x="169" y="173" width="14" height="9" rx="2" fill="rgba(0,212,255,0.38)"/>
-                        <rect x="192" y="173" width="14" height="9" rx="2" fill="rgba(0,212,255,0.18)"/>
-                        <rect x="215" y="173" width="14" height="9" rx="2" fill="rgba(0,212,255,0.5)"/>
-                        <rect x="238" y="173" width="14" height="9" rx="2" fill="rgba(135,206,235,0.4)"/>
-                        <rect x="261" y="173" width="14" height="9" rx="2" fill="rgba(0,212,255,0.35)"/>
-                        <rect x="284" y="173" width="14" height="9" rx="2" fill="rgba(0,212,255,0.22)"/>
-
-                        <rect x="169" y="192" width="14" height="9" rx="2" fill="rgba(0,212,255,0.15)"/>
-                        <rect x="192" y="192" width="14" height="9" rx="2" fill="rgba(0,212,255,0.35)"/>
-                        <rect x="215" y="192" width="14" height="9" rx="2" fill="rgba(0,212,255,0.22)"/>
-                        <rect x="238" y="192" width="14" height="9" rx="2" fill="rgba(0,212,255,0.45)"/>
-                        <rect x="261" y="192" width="14" height="9" rx="2" fill="rgba(135,206,235,0.38)"/>
-                        <rect x="284" y="192" width="14" height="9" rx="2" fill="rgba(0,212,255,0.28)"/>
-
-                        <rect x="169" y="211" width="14" height="9" rx="2" fill="rgba(0,212,255,0.3)"/>
-                        <rect x="192" y="211" width="14" height="9" rx="2" fill="rgba(0,212,255,0.12)"/>
-                        <rect x="215" y="211" width="14" height="9" rx="2" fill="rgba(0,212,255,0.4)"/>
-                        <rect x="238" y="211" width="14" height="9" rx="2" fill="rgba(0,212,255,0.2)"/>
-                        <rect x="261" y="211" width="14" height="9" rx="2" fill="rgba(0,212,255,0.35)"/>
-                        <rect x="284" y="211" width="14" height="9" rx="2" fill="rgba(135,206,235,0.3)"/>
-
-                        <rect x="169" y="230" width="14" height="9" rx="2" fill="rgba(0,212,255,0.22)"/>
-                        <rect x="192" y="230" width="14" height="9" rx="2" fill="rgba(0,212,255,0.38)"/>
-                        <rect x="215" y="230" width="14" height="9" rx="2" fill="rgba(135,206,235,0.35)"/>
-                        <rect x="238" y="230" width="14" height="9" rx="2" fill="rgba(0,212,255,0.15)"/>
-                        <rect x="261" y="230" width="14" height="9" rx="2" fill="rgba(0,212,255,0.42)"/>
-                        <rect x="284" y="230" width="14" height="9" rx="2" fill="rgba(0,212,255,0.25)"/>
-                    </g>
-
-                    <!-- ── LEFT BUILDING ── -->
-                    <rect x="52"  y="215" width="92" height="233" fill="url(#buildG)" stroke="rgba(0,212,255,0.18)" stroke-width="1" opacity="0.8"/>
-                    <g opacity="0.38">
-                        <rect x="65" y="230" width="12" height="8" rx="2" fill="rgba(0,212,255,0.5)"/>
-                        <rect x="84" y="230" width="12" height="8" rx="2" fill="rgba(0,212,255,0.3)"/>
-                        <rect x="103" y="230" width="12" height="8" rx="2" fill="rgba(135,206,235,0.4)"/>
-                        <rect x="122" y="230" width="12" height="8" rx="2" fill="rgba(0,212,255,0.25)"/>
-                        <rect x="65" y="248" width="12" height="8" rx="2" fill="rgba(0,212,255,0.22)"/>
-                        <rect x="84" y="248" width="12" height="8" rx="2" fill="rgba(0,212,255,0.42)"/>
-                        <rect x="103" y="248" width="12" height="8" rx="2" fill="rgba(0,212,255,0.18)"/>
-                        <rect x="122" y="248" width="12" height="8" rx="2" fill="rgba(0,212,255,0.35)"/>
-                        <rect x="65" y="266" width="12" height="8" rx="2" fill="rgba(0,212,255,0.35)"/>
-                        <rect x="84" y="266" width="12" height="8" rx="2" fill="rgba(135,206,235,0.3)"/>
-                        <rect x="103" y="266" width="12" height="8" rx="2" fill="rgba(0,212,255,0.45)"/>
-                        <rect x="122" y="266" width="12" height="8" rx="2" fill="rgba(0,212,255,0.2)"/>
-                    </g>
-
-                    <!-- ── RIGHT BUILDING ── -->
-                    <rect x="316" y="185" width="96" height="263" fill="url(#buildG)" stroke="rgba(0,212,255,0.18)" stroke-width="1" opacity="0.8"/>
-                    <g opacity="0.38">
-                        <rect x="328" y="200" width="12" height="8" rx="2" fill="rgba(0,212,255,0.3)"/>
-                        <rect x="347" y="200" width="12" height="8" rx="2" fill="rgba(135,206,235,0.45)"/>
-                        <rect x="366" y="200" width="12" height="8" rx="2" fill="rgba(0,212,255,0.25)"/>
-                        <rect x="385" y="200" width="12" height="8" rx="2" fill="rgba(0,212,255,0.38)"/>
-                        <rect x="328" y="218" width="12" height="8" rx="2" fill="rgba(0,212,255,0.42)"/>
-                        <rect x="347" y="218" width="12" height="8" rx="2" fill="rgba(0,212,255,0.18)"/>
-                        <rect x="366" y="218" width="12" height="8" rx="2" fill="rgba(0,212,255,0.36)"/>
-                        <rect x="385" y="218" width="12" height="8" rx="2" fill="rgba(135,206,235,0.28)"/>
-                        <rect x="328" y="236" width="12" height="8" rx="2" fill="rgba(0,212,255,0.2)"/>
-                        <rect x="347" y="236" width="12" height="8" rx="2" fill="rgba(0,212,255,0.4)"/>
-                        <rect x="366" y="236" width="12" height="8" rx="2" fill="rgba(0,212,255,0.15)"/>
-                        <rect x="385" y="236" width="12" height="8" rx="2" fill="rgba(0,212,255,0.33)"/>
-                    </g>
-
-                    <!-- ── CIRCUIT TRACES ── -->
-                    <!-- main ↔ left -->
-                    <path d="M155 250 L130 250 L130 310 L144 310"
-                          stroke="#00D4FF" stroke-width="1.5" stroke-opacity="0.45"
-                          stroke-dasharray="7 5" fill="none" filter="url(#glow)">
-                        <animate attributeName="stroke-dashoffset" values="0;-24" dur="2.2s" repeatCount="indefinite"/>
-                    </path>
-                    <!-- main ↔ right -->
-                    <path d="M305 240 L330 240 L330 285 L316 285"
-                          stroke="#00D4FF" stroke-width="1.5" stroke-opacity="0.45"
-                          stroke-dasharray="7 5" fill="none" filter="url(#glow)">
-                        <animate attributeName="stroke-dashoffset" values="0;-24" dur="2.8s" repeatCount="indefinite"/>
-                    </path>
-
-                    <!-- circuit nodes -->
-                    <circle cx="155" cy="250" r="4.5" fill="#00D4FF" filter="url(#glow)">
-                        <animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite"/>
-                    </circle>
-                    <circle cx="305" cy="240" r="4.5" fill="#00D4FF" filter="url(#glow)">
-                        <animate attributeName="opacity" values="1;0.3;1" dur="2.6s" repeatCount="indefinite"/>
-                    </circle>
-                    <circle cx="130" cy="310" r="3"   fill="#00FFAA" filter="url(#glow)">
-                        <animate attributeName="opacity" values="0.8;0.15;0.8" dur="3.1s" repeatCount="indefinite"/>
-                    </circle>
-                    <circle cx="330" cy="285" r="3"   fill="#00FFAA" filter="url(#glow)">
-                        <animate attributeName="opacity" values="0.8;0.15;0.8" dur="2.4s" repeatCount="indefinite"/>
-                    </circle>
-
-                    <!-- ── AI CHIP (floating) ── -->
-                    <g style="animation: floatChip 4s ease-in-out infinite;">
-                        <g transform="translate(332, 55)">
-                            <rect width="68" height="44" rx="9" fill="#161640" stroke="#00D4FF" stroke-width="1" stroke-opacity="0.65"/>
-                            <text x="34" y="27" text-anchor="middle" font-family="monospace" font-size="14" fill="#00D4FF" opacity="0.92" font-weight="bold">IA</text>
-                            <circle cx="9" cy="22" r="3.5" fill="#00FFAA" opacity="0.8">
-                                <animate attributeName="opacity" values="0.8;0.2;0.8" dur="1.6s" repeatCount="indefinite"/>
-                            </circle>
-                            <circle cx="59" cy="22" r="3.5" fill="#00D4FF" opacity="0.6">
-                                <animate attributeName="opacity" values="0.6;0.15;0.6" dur="2.1s" repeatCount="indefinite"/>
-                            </circle>
-                        </g>
-                    </g>
-
-                    <!-- ── HUD STATS ── -->
-                    <g transform="translate(18, 360)">
-                        <rect width="118" height="64" rx="10" fill="rgba(10,10,46,0.85)" stroke="rgba(0,212,255,0.28)" stroke-width="1"/>
-                        <text x="10" y="22" font-family="monospace" font-size="8.5" fill="#87CEEB" opacity="0.7">VGV GROWTH</text>
-                        <text x="10" y="50" font-family="monospace" font-size="24" fill="#00FFAA" font-weight="bold">+100%</text>
-                    </g>
-                    <g transform="translate(324, 342)">
-                        <rect width="118" height="64" rx="10" fill="rgba(10,10,46,0.85)" stroke="rgba(0,212,255,0.28)" stroke-width="1"/>
-                        <text x="10" y="22" font-family="monospace" font-size="8.5" fill="#87CEEB" opacity="0.7">CAC REDUZIDO</text>
-                        <text x="10" y="50" font-family="monospace" font-size="24" fill="#00D4FF" font-weight="bold">-40%</text>
-                    </g>
-
-                    <!-- ── SCAN LINE ── -->
-                    <rect x="0" y="0" width="460" height="2" fill="url(#scanG)" style="animation: scanLine 7s linear infinite;"/>
-
-                    <!-- ── HUD CORNERS ── -->
-                    <path d="M8,8 L8,28 L28,28"   stroke="#00D4FF" stroke-width="1.5" stroke-opacity="0.38" fill="none"/>
-                    <path d="M452,8 L452,28 L432,28" stroke="#00D4FF" stroke-width="1.5" stroke-opacity="0.38" fill="none"/>
-                    <path d="M8,492 L8,472 L28,472"  stroke="#00D4FF" stroke-width="1.5" stroke-opacity="0.38" fill="none"/>
-                    <path d="M452,492 L452,472 L432,472" stroke="#00D4FF" stroke-width="1.5" stroke-opacity="0.38" fill="none"/>
-                </svg>
-            </div>
 
         </div><!-- /hero-body -->
     </div>
