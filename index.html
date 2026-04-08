@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Webinário Gratuito — IA para Imobiliárias | VGV Dobrado</title>
+    <title>Encontro Exclusivo — IA para Imobiliárias | Faturamento Dobrado</title>
+    <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -683,6 +685,29 @@
             flex-shrink: 0;
             border: none;
             cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-dark::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -80%;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                transparent 0%,
+                rgba(255,255,255,0.38) 50%,
+                transparent 100%
+            );
+            animation: btnShimmer 2.8s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes btnShimmer {
+            0%   { left: -80%; }
+            45%  { left: 130%; }
+            100% { left: 130%; }
         }
         .btn-dark:hover {
             transform: scale(1.05);
@@ -690,100 +715,123 @@
         }
 
         /* ════════════════════════════════
-           APRESENTADOR
+           O QUE VOCÊ VAI LEVAR
         ════════════════════════════════ */
-        #apresentador {
-            background: var(--navy);
+        #deliverables {
+            background: var(--navy-dark);
             padding: 7rem 0;
         }
-        .apres-inner {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5rem;
-            align-items: center;
-            max-width: 980px; margin: 0 auto;
+        .dlv-head {
+            text-align: center;
+            margin-bottom: 4rem;
         }
-        .apres-content h2 {
-            font-family: 'Sora', sans-serif;
-            font-size: clamp(2rem, 4vw, 2.8rem);
+        .dlv-head h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
             font-weight: 800;
+            line-height: 1.22;
             color: var(--white);
-            line-height: 1.18;
-            margin-bottom: 0.5rem;
         }
-        .apres-sub {
-            font-family: 'Sora', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--cyan);
-            letter-spacing: 0.05em;
-            margin-bottom: 1.4rem;
+        .dlv-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
         }
-        .apres-bio {
-            font-size: 0.97rem;
-            color: var(--gray);
-            line-height: 1.76;
-            margin-bottom: 1.75rem;
+        .dlv-item {
+            display: grid;
+            grid-template-columns: 72px 1fr;
+            gap: 2rem;
+            align-items: flex-start;
+            padding: 2.25rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            position: relative;
         }
-        .apres-bio em {
-            font-style: italic;
-            color: rgba(157,157,157,0.7);
-            font-size: 0.88rem;
-        }
-        .apres-stats { display: flex; gap: 2rem; }
-        .stat-num {
-            display: block;
-            font-family: 'Sora', sans-serif;
-            font-size: 2rem;
+        .dlv-item:first-child { border-top: 1px solid rgba(255,255,255,0.07); }
+        .dlv-num {
+            font-size: 2.8rem;
             font-weight: 800;
             color: var(--cyan);
+            opacity: 0.18;
+            line-height: 1;
+            padding-top: 0.15rem;
+            transition: opacity 0.35s;
+            letter-spacing: -0.03em;
         }
-        .stat-lbl {
-            font-size: 0.7rem;
-            color: var(--muted);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
+        .dlv-item:hover .dlv-num { opacity: 0.9; }
+        .dlv-content h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.55rem;
+            line-height: 1.35;
         }
-
-        /* photo circle */
-        .apres-visual {
-            display: flex; align-items: center; justify-content: center;
+        .dlv-content p {
+            font-size: 0.93rem;
+            color: var(--gray);
+            line-height: 1.72;
         }
-        .foto-wrap { position: relative; width: 300px; height: 300px; }
-        .ring {
-            position: absolute;
-            border-radius: 50%;
-            border: 1px solid rgba(0,212,255,0.2);
-            animation: ringPulse 4s ease-in-out infinite;
-        }
-        .ring:nth-child(1) { inset: -18px; }
-        .ring:nth-child(2) { inset: -36px; border-color: rgba(0,212,255,0.11); animation-delay: 1.2s; }
-        .ring:nth-child(3) { inset: -56px; border-color: rgba(0,212,255,0.05); animation-delay: 2.4s; }
-        @keyframes ringPulse {
-            0%,100% { transform: scale(1); opacity: 0.5; }
-            50%      { transform: scale(1.04); opacity: 1; }
-        }
-        .foto-circle {
-            width: 300px; height: 300px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, #1c1c50, #0a0a2e);
-            border: 2px solid rgba(0,212,255,0.38);
-            box-shadow: 0 0 44px rgba(0,212,255,0.22), inset 0 0 36px rgba(0,212,255,0.04);
-            display: flex; align-items: center; justify-content: center;
-            position: relative; z-index: 1;
-            overflow: hidden;
-        }
-        .foto-ph {
-            display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+        .dlv-note {
+            max-width: 800px;
+            margin: 2.75rem auto 0;
+            padding: 1.4rem 2rem;
+            background: rgba(0,212,255,0.04);
+            border: 1px solid rgba(0,212,255,0.13);
+            border-radius: 12px;
             text-align: center;
         }
-        .foto-ph svg { opacity: 0.3; }
-        .foto-ph span {
-            font-family: 'Sora', sans-serif;
-            font-size: 0.62rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: rgba(0,212,255,0.38);
+        .dlv-note p {
+            font-size: 0.93rem;
+            color: var(--gray);
+            line-height: 1.65;
+        }
+        .dlv-note strong { color: var(--cyan); }
+
+        /* ════════════════════════════════
+           MODAL FORMULÁRIO
+        ════════════════════════════════ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10,10,30,0.92);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .modal-close {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            width: 38px; height: 38px;
+            background: rgba(20,20,40,0.9);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50%;
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            z-index: 1001;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s;
+            line-height: 1;
+        }
+        .modal-close:hover { background: rgba(255,255,255,0.18); }
+        .modal-iframe {
+            position: fixed;
+            top: 100px;
+            left: 50px;
+            right: 50px;
+            bottom: 50px;
+            width: calc(100% - 100px);
+            height: calc(100% - 150px);
+            border: none;
+            display: block;
+            border-radius: 16px;
         }
 
         /* ════════════════════════════════
@@ -832,16 +880,14 @@
             .ponto-row.right .ponto-card-wrap { order: unset !important; }
             .pq-grid { grid-template-columns: 1fr; }
             .cta-inner { flex-direction: column; text-align: center; }
-            .apres-inner { grid-template-columns: 1fr; gap: 3rem; text-align: center; }
-            .apres-stats { justify-content: center; }
-            .apres-visual { order: -1; }
+            .dlv-item { grid-template-columns: 56px 1fr; gap: 1.25rem; }
+            .dlv-num { font-size: 2rem; }
             .footer-in { flex-direction: column; align-items: flex-start; gap: 1rem; }
         }
 
         @media (max-width: 600px) {
             .hero-h1 { font-size: 1.6rem; }
-            #dor, #aprender, #para-quem, #apresentador { padding: 4rem 0; }
-            .foto-wrap, .foto-circle { width: 240px; height: 240px; }
+            #dor, #aprender, #para-quem, #deliverables { padding: 4rem 0; }
         }
     </style>
 </head>
@@ -866,7 +912,7 @@
 
                 <div class="badge">
                     <div class="badge-dot"></div>
-                    <span>Webinário Gratuito para Imobiliárias</span>
+                    <span>Encontro Exclusivo para Imobiliárias</span>
                 </div>
 
                 <h1 class="hero-h1">
@@ -874,7 +920,7 @@
                 </h1>
 
                 <p class="hero-sub">
-                    Neste treinamento gratuito, você vai ver exatamente como imobiliárias estão qualificando 100% dos leads automaticamente, zerando o "esquecimento" de follow-up e escalando sem aumentar a folha de pagamento.
+                    Neste treinamento exclusivo, você vai ver exatamente como imobiliárias estão qualificando 100% dos leads automaticamente, zerando o "esquecimento" de follow-up e escalando sem aumentar a folha de pagamento.
                 </p>
 
                 <a href="#inscricao" class="btn-green" id="hero-cta">QUERO GARANTIR MINHA VAGA →</a>
@@ -884,7 +930,7 @@
                     <div class="meta-dot"></div>
                     <span>12h00</span>
                     <div class="meta-dot"></div>
-                    <span>Online &amp; Gratuito</span>
+                    <span>Online &amp; Exclusivo</span>
                 </div>
             </div>
 
@@ -1033,9 +1079,9 @@
                                     <rect x="12" y="12" width="8" height="8" rx="1.5" stroke="#00D4FF" stroke-width="1.5"/>
                                 </svg>
                             </div>
-                            <h3 class="ponto-title">O Modelo de Escala sem Headcount</h3>
+                            <h3 class="ponto-title">O Modelo de Escala sem Aumento de Custo com Funcionários</h3>
                         </div>
-                        <p class="ponto-desc">O único modelo que permite dobrar o VGV sem dobrar a equipe — e como implementar em 90 dias.</p>
+                        <p class="ponto-desc">O único modelo que permite dobrar o faturamento sem dobrar a equipe — e como implementar em 90 dias.</p>
                     </div>
                 </div>
             </div>
@@ -1089,8 +1135,8 @@
     <div class="container">
         <div class="cta-inner">
             <div class="cta-text">
-                <h2>Um webinário sobre IA para Imobiliárias. De graça. Vai ficar de fora?</h2>
-                <p>13 de Abril · 12h00 · Online e Gratuito</p>
+                <h2>Um encontro exclusivo sobre IA para Imobiliárias. Vai ficar de fora?</h2>
+                <p>13 de Abril · 12h00 · Online e Exclusivo</p>
             </div>
             <a href="#inscricao" class="btn-dark">QUERO GARANTIR MINHA VAGA →</a>
         </div>
@@ -1098,55 +1144,61 @@
 </section>
 
 
-<!-- ═══════ APRESENTADOR ═══════ -->
-<section id="apresentador">
+<!-- ═══════ O QUE VOCÊ VAI LEVAR ═══════ -->
+<section id="deliverables">
     <div class="container">
-        <div class="apres-inner">
 
-            <div class="apres-content reveal">
-                <div class="label">Com quem você aprenderá?</div>
-                <h2>[Nome do<br>Apresentador]</h2>
-                <p class="apres-sub">[Especialista em IA para Imobiliárias]</p>
-                <p class="apres-bio">
-                    Já ajudou dezenas de imobiliárias a implementar sistemas de IA em seus processos comerciais, reduzindo custo de aquisição e escalando sem aumentar equipe.<br><br>
-                    <em>[Adicione aqui credenciais específicas, cases e resultados reais]</em>
-                </p>
-                <div class="apres-stats">
-                    <div>
-                        <span class="stat-num">[X]+</span>
-                        <span class="stat-lbl">Imobiliárias</span>
-                    </div>
-                    <div>
-                        <span class="stat-num">[Y]%</span>
-                        <span class="stat-lbl">↑ VGV médio</span>
-                    </div>
-                    <div>
-                        <span class="stat-num">[Z]</span>
-                        <span class="stat-lbl">Anos de exp.</span>
-                    </div>
+        <div class="dlv-head reveal">
+            <div class="label">O que você vai levar</div>
+            <h2>Ao final do encontro,<br>você vai <em>sair com:</em></h2>
+        </div>
+
+        <div class="dlv-list">
+
+            <div class="dlv-item reveal delay-1">
+                <div class="dlv-num">01</div>
+                <div class="dlv-content">
+                    <h3>Os 3 processos que a IA assume primeiro, com o framework de implementação de cada um</h3>
+                    <p>Qualificação automática de leads por renda, localização e perfil. Primeiro contato no WhatsApp em menos de 5 minutos. Régua de follow-up pós-visita que roda sem depender do corretor lembrar. Você sai sabendo exatamente por onde começar.</p>
                 </div>
             </div>
 
-            <div class="apres-visual reveal delay-2">
-                <div class="foto-wrap">
-                    <div class="ring"></div>
-                    <div class="ring"></div>
-                    <div class="ring"></div>
-                    <div class="foto-circle">
-                        <div class="foto-ph">
-                            <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
-                                <circle cx="30" cy="22" r="13" stroke="#00D4FF" stroke-width="1.5"/>
-                                <path d="M6 54c0-13.255 10.745-24 24-24s24 10.745 24 24" stroke="#00D4FF" stroke-width="1.5" stroke-linecap="round"/>
-                            </svg>
-                            <span>foto do apresentador</span>
-                        </div>
-                    </div>
+            <div class="dlv-item reveal delay-2">
+                <div class="dlv-num">02</div>
+                <div class="dlv-content">
+                    <h3>Seu diagnóstico ao vivo: onde o faturamento está vazando na sua operação hoje</h3>
+                    <p>Vamos calcular ao vivo quantos leads pagos você perdeu este mês por demora no primeiro contato, qual o seu tempo médio de resposta real e o que isso representa em CAC. Gargalo identificado: captação, qualificação ou follow-up.</p>
+                </div>
+            </div>
+
+            <div class="dlv-item reveal delay-3">
+                <div class="dlv-num">03</div>
+                <div class="dlv-content">
+                    <h3>O modelo de 90 dias para dobrar a capacidade da operação sem contratar mais ninguém</h3>
+                    <p>Scripts prontos de WhatsApp e quebra de objeção por telefone. As 4 métricas que o gestor precisa acompanhar: CAC, tempo de resposta, taxa de conversão lead→visita e fechamento por corretor. Plano de implementação que começa na semana seguinte.</p>
                 </div>
             </div>
 
         </div>
+
+        <div class="dlv-note reveal">
+            <p>Isso é uma <strong>promessa verificável</strong>. Você vai sair com os três, ou o encontro não terá valido o seu tempo.</p>
+        </div>
+
     </div>
 </section>
+
+
+<!-- ═══════ MODAL FORMULÁRIO ═══════ -->
+<div class="modal-overlay" id="formModal">
+    <button class="modal-close" id="modalClose" aria-label="Fechar">✕</button>
+    <iframe
+        src="https://hubconnect.accelera360.com.br/widget/form/LLRlJFfEyWgD56OOLDPG"
+        class="modal-iframe"
+        id="formIframe"
+        title="Formulário de Cadastro"
+    ></iframe>
+</div>
 
 
 <!-- ═══════ FOOTER ═══════ -->
@@ -1178,55 +1230,41 @@
     }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' });
     reveals.forEach(el => observer.observe(el));
 
-    /* ── FORM STEPS ── */
-    function goStep2() {
-        const sel = document.querySelector('input[name="cargo"]:checked');
-        if (!sel) {
-            const rg = document.querySelector('.radios');
-            rg.style.outline = '2px solid rgba(0,212,255,0.5)';
-            rg.style.borderRadius = '10px';
-            setTimeout(() => rg.style.outline = 'none', 1200);
-            return;
-        }
-        document.getElementById('step1').classList.remove('active');
-        document.getElementById('step2').classList.add('active');
+    /* ── MODAL ── */
+    const modal      = document.getElementById('formModal');
+    const modalClose = document.getElementById('modalClose');
+
+    function openModal() {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
     }
 
-    function goStep1() {
-        document.getElementById('step2').classList.remove('active');
-        document.getElementById('step1').classList.add('active');
-    }
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-    function submitForm() {
-        const nome     = document.getElementById('nome').value.trim();
-        const whatsapp = document.getElementById('whatsapp').value.trim();
-        if (!nome || !whatsapp) {
-            [nome ? null : 'nome', whatsapp ? null : 'whatsapp'].forEach(id => {
-                if (!id) return;
-                const el = document.getElementById(id);
-                el.style.borderColor = 'rgba(255,80,80,0.6)';
-                setTimeout(() => el.style.borderColor = '', 1500);
-            });
-            return;
-        }
-        const fw = document.querySelector('.form-wrap');
-        fw.innerHTML = `
-            <div style="text-align:center;padding:2rem 1rem;">
-                <div style="font-size:2.8rem;margin-bottom:1rem;">🎉</div>
-                <p style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:0.75rem;">
-                    Inscrição confirmada, ${nome.split(' ')[0]}!
-                </p>
-                <p style="color:#00D4FF;font-size:0.9rem;line-height:1.55;">
-                    Você receberá a confirmação direto no seu WhatsApp.<br>
-                    <span style="color:#9E9E9E;font-size:0.8rem;">Vagas limitadas. Chegue cedo.</span>
-                </p>
-            </div>`;
-    }
+    /* ── DETECTAR ENVIO DO FORMULÁRIO (GoHighLevel) ── */
+    window.addEventListener('message', e => {
+        if (!e.data) return;
+        const d = e.data;
+        const isSubmit =
+            d === 'form-submitted' ||
+            d?.type === 'form-submitted' ||
+            d?.event === 'form_submitted' ||
+            d?.message === 'form-submitted' ||
+            (typeof d === 'string' && d.includes('form') && d.includes('submit'));
+        if (isSubmit) window.location.href = '/obrigado.html';
+    });
 
-    /* ── SMOOTH SCROLL ── */
+    /* ── SMOOTH SCROLL + ABRIR MODAL ── */
     document.querySelectorAll('a[href^="#"]').forEach(a => {
         a.addEventListener('click', e => {
             e.preventDefault();
+            if (a.getAttribute('href') === '#inscricao') { openModal(); return; }
             const t = document.querySelector(a.getAttribute('href'));
             if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
